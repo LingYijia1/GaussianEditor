@@ -202,3 +202,23 @@ exp/
 !threestudio/data
 !threestudio/utils/wonder3D/mvdiffusion/data
 tmp_add/
+# 忽略所有 3D 点云文件（非常重要，防止遗漏文件夹）
+*.ply
+
+# 忽略 UI 实验结果文件夹
+ui_result/
+
+# 忽略 node 运行时环境（viser 客户端生成的）
+.nodeenv/
+bin/node
+
+# 忽略特定的第三方依赖目录（如果这些不是你自己写的代码）
+tiny-cuda-nn/
+
+dataset/
+dataset
+outputs/
+outputs
+GroundingDINO/
+lang-segment-anything/
+nvdiffrast/

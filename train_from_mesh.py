@@ -24,7 +24,9 @@ from threestudio.utils.render import render_multiview_images_from_mesh
 from threestudio.utils.mesh import load_mesh_as_pcd_trimesh
 from omegaconf import OmegaConf
 from threestudio.models.prompt_processors.stable_diffusion_prompt_processor import StableDiffusionPromptProcessor
-
+# === 引入 transformers 库 ===
+from transformers import pipeline
+import torchvision.transforms.functional as TF
 
 def replace_filename(path, new_filename):
     dir_name = os.path.dirname(path)
@@ -112,6 +114,13 @@ def training(
 
     perceptual_loss = PerceptualLoss().eval().to(device)
 
+# === 加载 Depth Anything ===
+    print("正在加载 Depth Anything 模型，请稍候...")
+    # 使用 small 版本速度快，效果也够用。显存够可以用 "LiheYoung/depth-anything-base-hf"
+    depth_estimator = pipeline(task="depth-estimation", model="LiheYoung/depth-anything-small-hf", device=0)
+    print("Depth Anything 加载完成！")
+    # ========================================
+
     for iteration in trange(opt.iterations + 1):
         gaussians.update_learning_rate(iteration)
         if iteration < coarse_iteration:
@@ -163,7 +172,42 @@ def training(
                     image[None].contiguous(),
                     gt_image[None].contiguous(),
                 ).sum()
-                loss += 10 * loss_l1 + 10 * loss_p
+                # === 计算深度 Loss ===
+                # 1. 获取 3DGS 渲染出的深度 (假设 render_pkg 里有 'depth' 键值)
+                # 注意：如果报错 KeyError 'depth'，请检查 render 函数的返回值，通常都有
+                pred_depth = render_pkg["depth_3dgs"]
+
+                # 2. 让老师(Depth Anything)看图算出“真值”深度
+                # 这里的 image 是当前渲染出的图
+                with torch.no_grad():
+                    # 转换格式适配 pipeline
+                    pil_img = TF.to_pil_image(image.clamp(0, 1))
+                    depth_out = depth_estimator(pil_img)
+                    
+                    # 转回 Tensor 并归一化到 0-1
+                    teacher_depth = torch.from_numpy(np.array(depth_out["depth"])).float().to(device)
+                    teacher_depth = teacher_depth / 255.0 # 归一化
+                    
+                    # 调整尺寸匹配 (防止尺寸不一致报错)
+                    if teacher_depth.shape != pred_depth.shape:
+                         teacher_depth = torch.nn.functional.interpolate(
+                             teacher_depth[None, None, ...], 
+                             size=pred_depth.shape[-2:], 
+                             mode='bilinear', align_corners=False
+                         ).squeeze()
+
+                # 3. 归一化对齐 (Scale Alignment)
+                # 因为单目深度是相对的，我们需要把两者拉到同一个尺度比较
+                pred_norm = (pred_depth - pred_depth.min()) / (pred_depth.max() - pred_depth.min() + 1e-8)
+                teacher_norm = (teacher_depth - teacher_depth.min()) / (teacher_depth.max() - teacher_depth.min() + 1e-8)
+
+                # 4. 算 Loss
+                loss_depth = torch.nn.functional.l1_loss(pred_norm, teacher_norm)
+
+                # 5. 加到总 Loss (给个权重，比如 0.5 或 1.0)
+                # 原来的: loss += 10 * loss_l1 + 10 * loss_p
+                loss += 10 * loss_l1 + 10 * loss_p + (1.0 * loss_depth)
+                # ===================================================
 
             if "anchor" in args.guide:
                 anchor_out = gaussians.anchor_loss()

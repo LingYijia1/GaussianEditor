@@ -416,12 +416,23 @@ class SaverMixin:
         imgs = sorted(imgs, key=lambda f: int(matcher.search(f).groups()[0]))
         imgs = [cv2.imread(os.path.join(img_dir, f)) for f in imgs]
 
+        # if save_format == "gif":
+        #     imgs = [cv2.cvtColor(i, cv2.COLOR_BGR2RGB) for i in imgs]
+        #     imageio.mimsave(save_path, imgs, fps=fps, palettesize=256)
+        # elif save_format == "mp4":
+        #     imgs = [cv2.cvtColor(i, cv2.COLOR_BGR2RGB) for i in imgs]
+        #     imageio.mimsave(save_path, imgs, fps=fps)
         if save_format == "gif":
             imgs = [cv2.cvtColor(i, cv2.COLOR_BGR2RGB) for i in imgs]
-            imageio.mimsave(save_path, imgs, fps=fps, palettesize=256)
+            # 改法：把 fps=fps 改为 duration，并加上 loop=0 (无限循环播放)
+            imageio.mimsave(save_path, imgs, duration=(1/fps), loop=0)
+            
         elif save_format == "mp4":
             imgs = [cv2.cvtColor(i, cv2.COLOR_BGR2RGB) for i in imgs]
-            imageio.mimsave(save_path, imgs, fps=fps)
+            # 改法：直接删掉 fps=fps，或者强制指定 format='mp4'
+            # 这里的写法最安全，即便不传 fps 也能保存成功
+            imageio.mimsave(save_path, imgs, format='mp4')
+            
         if name and self._wandb_logger:
             wandb.log(
                 {
