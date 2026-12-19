@@ -434,31 +434,31 @@ class GaussianEditor(BaseLift3DSystem):
             )
 
     def on_test_epoch_end(self):
-        self.save_img_sequence(
-            f"it{self.true_global_step}-test",
-            f"it{self.true_global_step}-test",
-            "(\d+)\.png",
-            save_format="mp4",
-            fps=2,
-            name="test",
-            step=self.true_global_step,
-        )
-        save_list = []
-        for index, image in sorted(self.edit_frames.items(), key=lambda item: item[0]):
-            save_list.append(
-                {
-                    "type": "rgb",
-                    "img": image[0],
-                    "kwargs": {"data_format": "HWC"},
-                },
-            )
-        if len(save_list) > 0:
-            self.save_image_grid(
-                f"edited_images.png",
-                save_list,
-                name="edited_images",
-                step=self.true_global_step,
-            )
+        # self.save_img_sequence(
+        #     f"it{self.true_global_step}-test",
+        #     f"it{self.true_global_step}-test",
+        #     "(\d+)\.png",
+        #     save_format="mp4",
+        #     fps=2,
+        #     name="test",
+        #     step=self.true_global_step,
+        # )
+        # save_list = []
+        # for index, image in sorted(self.edit_frames.items(), key=lambda item: item[0]):
+        #     save_list.append(
+        #         {
+        #             "type": "rgb",
+        #             "img": image[0],
+        #             "kwargs": {"data_format": "HWC"},
+        #         },
+        #     )
+        # if len(save_list) > 0:
+        #     self.save_image_grid(
+        #         f"edited_images.png",
+        #         save_list,
+        #         name="edited_images",
+        #         step=self.true_global_step,
+        #     )
         save_list = []
         for index, image in sorted(
                 self.origin_frames.items(), key=lambda item: item[0]

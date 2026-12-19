@@ -1,0 +1,70 @@
+{
+  "experiments": [
+    {
+      "task_name": "Hulk",
+      "source_prompt": "a person",
+      "target_prompt": "a hulk",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-hulk-baseline/Turn_him_into_Hulk@20260419-224434/save/it6000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-hulk-depth/Turn_him_into_Hulk@20260419-232133/save/it6000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-hulk-ours-2000/Turn_him_into_Hulk@20260424-233152/save/it2000-test"
+      }
+    },
+    {
+      "task_name": "Clown",
+      "source_prompt": "a person",
+      "target_prompt": "a clown",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-clown-baseline/Turn_him_into_a_clown@20260418-235507/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-clown-depth/Turn_him_into_a_clown@20260419-002523/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-clown-ours-2000/Turn_him_into_a_clown@20260425-002548/save/it2000-test"
+      }
+    },
+    {
+      "task_name": "Old Lady",
+      "source_prompt": "a person",
+      "target_prompt": "an old lady",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-lady-baseline/Turn_him_into_an_old_lady@20260419-161630/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-lady-depth/Turn_him_into_an_old_lady@20260419-164735/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-old_lady-ours-2000/Turn_him_into_an_old_lady@20260424-231442/save/it2000-test"
+      }
+    },
+    {
+      "task_name": "Zombie",
+      "source_prompt": "a person",
+      "target_prompt": "a zombie",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-zombie-baseline/Turn_him_into_a_zombie.@20260422-213946/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-zombie-depth/Turn_him_into_a_zombie.@20260422-222755/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-zombie-ours-2000/Turn_him_into_a_zombie.@20260424-223939/save/it2000-test"
+      }
+    },
+    {
+      "task_name": "ELF",
+      "source_prompt": "a person",
+      "target_prompt": "an elf",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-elf-baseline/Turn_him_into_elf@20260422-213328/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-elf-depth/Turn_him_into_elf@20260422-221951/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-elf-ours-2000/Turn_him_into_elf@20260424-234931/save/it2000-test"
+      }
+    },
+    {
+      "task_name": "werewolf",
+      "source_prompt": "a person",
+      "target_prompt": "a werewolf",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-werewolf-baseline/Turn_him_into_a_werewolf@20260422-213745/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-werewolf-depth/Turn_him_into_a_werewolf@20260422-222645/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face-werewolf-ours-2000/Turn_him_into_a_werewolf@20260424-225716/save/it2000-test"
+      }
+    }
+  ]
+}

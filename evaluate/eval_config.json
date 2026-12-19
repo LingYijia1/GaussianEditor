@@ -1,0 +1,70 @@
+{
+  "experiments": [
+    {
+      "task_name": "Hulk",
+      "source_prompt": "a person",
+      "target_prompt": "a hulk",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-hulk-baseline/Turn_him_into_Hulk@20260419-224434/save/it6000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-hulk-depth/Turn_him_into_Hulk@20260419-232133/save/it6000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-hulk-depth-normal/Turn_him_into_Hulk@20260420-000154/save/it6000-test"
+      }
+    },
+    {
+      "task_name": "Clown",
+      "source_prompt": "a person",
+      "target_prompt": "a clown",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-clown-baseline/Turn_him_into_a_clown@20260418-235507/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-clown-depth/Turn_him_into_a_clown@20260419-002523/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-clown-depth-normal/Turn_him_into_a_clown@20260419-005910/save/it5000-test"
+      }
+    },
+    {
+      "task_name": "Old Lady",
+      "source_prompt": "a person",
+      "target_prompt": "an old lady",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-lady-baseline/Turn_him_into_an_old_lady@20260419-161630/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-lady-depth/Turn_him_into_an_old_lady@20260419-164735/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-lady-depth-normal/Turn_him_into_an_old_lady@20260419-172146/save/it5000-test"
+      }
+    },
+    {
+      "task_name": "Zombie",
+      "source_prompt": "a person",
+      "target_prompt": "a zombie",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-zombie-baseline/Turn_him_into_a_zombie.@20260422-213946/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-zombie-depth/Turn_him_into_a_zombie.@20260422-222755/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-zombie-ours/Turn_him_into_a_zombie.@20260422-234455/save/it5000-test"
+      }
+    },
+    {
+      "task_name": "ELF",
+      "source_prompt": "a person",
+      "target_prompt": "an elf",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-elf-baseline/Turn_him_into_elf@20260422-213328/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-elf-depth/Turn_him_into_elf@20260422-221951/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-elf-ours/Turn_him_into_elf@20260422-232331/save/it5000-test"
+      }
+    },
+    {
+      "task_name": "werewolf",
+      "source_prompt": "a person",
+      "target_prompt": "a werewolf",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/ablation/face-werewolf-baseline/Turn_him_into_a_werewolf@20260422-213745/save/it5000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/ablation/face-werewolf-depth/Turn_him_into_a_werewolf@20260422-222645/save/it5000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/ablation/face-werewolf-ours/Turn_him_into_a_werewolf@20260422-233104/save/it5000-test"
+      }
+    }
+  ]
+}

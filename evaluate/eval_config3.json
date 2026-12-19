@@ -1,0 +1,15 @@
+{
+  "experiments": [
+    {
+      "task_name": "Hulk",
+      "source_prompt": "a person",
+      "target_prompt": "a hulk",
+      "orig_dir": "/home/lingyijia/GaussianEditor/data/InstructNeRF2NeRF_PLY_Files/face/images",
+      "ablation_paths": {
+        "Baseline": "/home/lingyijia/GaussianEditor/outputs/face_hulk/face-hulk-baseline/Turn_him_into_Hulk@20260415-221518/save/it2000-test",
+        "Depth Only": "/home/lingyijia/GaussianEditor/outputs/face_hulk/face-hulk-depth/Turn_him_into_Hulk@20260415-223010/save/it2000-test",
+        "Ours (Depth+Normal)": "/home/lingyijia/GaussianEditor/outputs/face_hulk/face-hulk-depth-normal/Turn_him_into_Hulk@20260415-224553/save/it2000-test"
+      }
+    }
+]
+}
