@@ -28,7 +28,7 @@ python launch.py --config configs/edit-n2n.yaml --train --gpu 0 \
   system.seg_prompt=man \
   "system.prompt_processor.prompt=Make him smile" \
   system.constraint_mode=depth_normal \
-  trainer.max_steps=6000
+  trainer.max_steps=1500
 ~~~
 
 Use the same inputs and prompt for all three modes when comparing the geometry losses.
